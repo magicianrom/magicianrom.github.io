@@ -1,18 +1,18 @@
----
-const baseUrl = import.meta.env.BASE_URL;
 
+---
 const technologies = [
-  "python",
-  "java",
-  "pandas",
-  "numpy",
-  "tensorflow",
-  "git",
-  "HTML5",
-  "CSS3",
-  "flask",
-  "sqlite",
-  "arduino",
+  { name: "python", logo: "python.png" },
+  { name: "java", logo: "java.png" },
+  { name: "pandas", logo: "pandas.svg" },
+  { name: "numpy", logo: "numpy.png" },
+  { name: "tensorflow", logo: "tensorflow.png" },
+  { name: "git", logo: "git.svg" },
+  { name: "HTML5", logo: "HTML5.svg" },
+  { name: "CSS3", logo: "CSS3.svg" },
+  { name: "flask", logo: "flask.png" },
+  { name: "sqlite", logo: "sqlite.png" },
+  { name: "arduino", logo: "arduino.png" },
+  { name: "streamlit", logo: "streamlit.png" },
 ];
 ---
 
@@ -23,13 +23,13 @@ const technologies = [
   <div class="flex animate-scroll w-max will-change-transform">
     {
       [...technologies, ...technologies].map((tech, index) => (
-        <div 
+        <div
           class="flex items-center gap-2 pr-12 md:pr-20 group transition-all duration-300"
           aria-hidden={index >= technologies.length ? "true" : "false"}
         >
           <img
-            src={`/svg/${tech}.svg`}
-            alt={tech}
+            src={`/svg/${tech.logo}`}
+            alt={tech.name}
             class="h-7 w-auto object-contain transition-transform group-hover:scale-110 opacity-60"
             width="30"
             height="30"
@@ -37,7 +37,7 @@ const technologies = [
             decoding="async"
           />
           <span class="text-lg font-medium text-[var(--white-icon)] whitespace-nowrap">
-            {tech.charAt(0).toUpperCase() + tech.slice(1)}
+            {tech.name.charAt(0).toUpperCase() + tech.name.slice(1)}
           </span>
         </div>
       ))
